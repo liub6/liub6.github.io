@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>刘博旭 · 具身智能算法项目主页</title>
+  <meta name="description" content="刘博旭 — 具身智能算法专家工作主页：VLA 策略架构与轻量化 Flow Policy、基于 RLT 的真机强化学习后训练闭环、Real2Sim2Real 数据引擎、基于 RSI 的 6D 视觉-几何技能自主进化系统。" />
+  <meta property="og:title" content="刘博旭 · 具身智能算法项目主页" />
+  <meta property="og:description" content="VLA / RLT 强化学习 / Real2Sim2Real / RSI 机器人递归自我改进全栈成果与真机演示视频展示" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318867A'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='bold' fill='%23fff'%3EL%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --teal: #18867A;
+      --teal-dark: #11685E;
+      --teal-soft: #EEF7F5;
+      --teal-border: #C5E2DC;
+      --bg: #F6F8F8;
+      --card: #FFFFFF;
+      --text: #1E242B;
+      --muted: #5A6470;
+      --border: #E2E8E7;
+      --shadow: 0 6px 24px rgba(17, 45, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--teal-dark);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal);
+      color: #fff !important;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      cursor: pointer;
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 24px 16px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .mobile-drawer.open {
+      display: flex;
+    }
+    .mobile-drawer a {
+      padding: 8px 4px;
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 500;
+      border-bottom: 1px solid #F0F3F3;
+    }
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EDF6F4 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 24px 34px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      max-width: 100%;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #12181F;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--teal-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      max-width: 860px;
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Main Modules */
+    main {
+      padding: 32px 24px 64px;
+    }
+
+    .module {
+      margin-bottom: 48px;
+      scroll-margin-top: 72px;
+    }
+
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--teal);
+      margin-bottom: 18px;
+    }
+
+    .module-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #131920;
+    }
+
+    .module-title span {
+      color: var(--teal);
+      margin-right: 6px;
+    }
+
+    .module-period {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .summary-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-box ul {
+      list-style: none;
+    }
+
+    .summary-box li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #2B333B;
+    }
+    .summary-box li:last-child {
+      margin-bottom: 0;
+    }
+    .summary-box li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .summary-box strong {
+      color: #10151A;
+    }
+
+    .summary-box code {
+      background: #F1F5F4;
+      color: var(--teal-dark);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Inline Architecture SVG Card */
+    .flow-diagram-box {
+      width: 100%;
+      max-width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .flow-diagram-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    .flow-diagram-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Video Grid & Controls */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .video-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(17, 45, 42, 0.1);
+    }
+
+    .video-wrap {
+      position: relative;
+      background: #0F1419;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .video-tag-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(18, 105, 96, 0.9);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .video-body {
+      padding: 14px 16px 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .video-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .video-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #151B22;
+      line-height: 1.38;
+    }
+
+    .video-desc {
+      font-size: 13.3px;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .video-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid #EEF2F2;
+      gap: 8px;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speed-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .speed-btn,
+    .expand-btn {
+      border: 1px solid var(--border);
+      background: #FAFBFB;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .speed-btn:hover,
+    .expand-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .speed-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(12, 18, 22, 0.82);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #141A20;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 980px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      color: #F2F6F6;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      background: var(--teal);
+    }
+
+    .modal-video {
+      width: 100%;
+      max-height: 75vh;
+      display: block;
+      background: #000;
+    }
+
+    /* Research / Footer */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .edu-card h3 {
+      font-size: 15.5px;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .edu-card p {
+      font-size: 13.6px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 22px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .video-grid,
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .hero,
+      main {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .brand {
+        font-size: 13.5px;
+        gap: 6px;
+        min-width: 0;
+      }
+      .btn-primary {
+        padding: 5px 9px;
+        font-size: 12px;
+      }
+      .hero h1 {
+        font-size: 25px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .module-title {
+        font-size: 18px;
+      }
+      .summary-box {
+        padding: 14px 14px;
+      }
+      .flow-diagram-box {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>刘博旭 · Embodied AI &amp; RL</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#vla">VLA 与 Flow Policy</a>
+        <a href="#rlt">RLT 强化学习</a>
+        <a href="#real2sim2real">Real2Sim2Real</a>
+        <a href="#rsi">RSI 自主进化</a>
+        <a href="#academic">教育与科研</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn-primary" href="./LiuBoxu_Resume.pdf" target="_blank">下载简历 PDF</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#vla">01 · VLA 与 Flow Policy</a>
+      <a href="#rlt">02 · RLT 强化学习闭环</a>
+      <a href="#real2sim2real">03 · Real2Sim2Real 与 VLA 数据</a>
+      <a href="#rsi">04 · RSI 递归自我改进</a>
+      <a href="#academic">05 · 教育背景与科研</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">晶泰科技（XtalPi）· 物理智能部 · 具身智能算法专家（2026.07 – 至今）</div>
+      <h1>刘博旭</h1>
+      <div class="hero-sub">目标方向：具身智能算法工程师 / RL &amp; VLA 算法工程师</div>
+      <p class="hero-desc">
+        聚焦实验室自动化精密操作场景，主导并落地「VLA 策略架构与轻量化 Flow Policy 研发 — 基于 RLT 的 VLA 离线/在线真机后训练闭环 — Real2Sim2Real 高保真仿真与十万级 VLA 数据引擎 — 基于 RSI（递归自我改进）的 6D 视觉-几何技能自主进化系统」全栈技术方案与真机闭环。
+      </p>
+      <div class="contact-row">
+        <span class="chip">电话：15232308566</span>
+        <span class="chip">邮箱：<a href="mailto:331964972@qq.com">331964972@qq.com</a></span>
+        <span class="chip">真机平台：Flexiv Rizon4s 机械臂 · 多视角 RGB-D · H200 / RTX 4090</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">998 次</div>
+          <div class="kpi-label">RSI 递归自我改进闭环真机连续转移（499 放 + 499 取）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">52.6M → 90%</div>
+          <div class="kpi-label">轻量化 DINOv3 Flow Policy 真机成功率（9/10）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">0.232 mm</div>
+          <div class="kpi-label">Real2Sim2Real Newton 可微运动学标定位置 RMSE</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">16.5 万+</div>
+          <div class="kpi-label">仿真合成轨迹生产并驱动 VLA 训练与 Sim2Real 迁移</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Module 1 -->
+    <section class="module" id="vla">
+      <div class="module-head">
+        <h2 class="module-title"><span>01</span>VLA 策略架构创新与轻量化 Flow Policy 研发</h2>
+        <span class="module-period">2026.08 – 2026.10</span>
+      </div>
+      <div class="summary-box">
+        <ul>
+          <li><strong>PriorVLA（Pi0.5 主干）精密操作增强：</strong>针对状态离散化导致精对齐精度不足的问题，新增 <strong>State Query（StQ）+ 连续 State MLP</strong> 注入通路，并将 4 路视觉升至 <strong>448×448 等长表征</strong>（28×28 patch 保持 1,024 token）；在仅增 3.8% token 下使 ManiSkill Peg Insertion 成功率从 <strong>43.0% 提升至 51.4%</strong>（完整保留语言能力），结合 DAgger 双 buffer 纠偏采样、<strong>线性衰减 RTC + EMA 平滑</strong>与姿态锁定，使 Flexiv 真机随机位姿精细放入成功率从 <strong>20% 提升至 60%</strong>。</li>
+          <li><strong>自研轻量化 DINOv3-FiLM Flow Policy（去 LLM 化）：</strong>设计「DINOv3-S/B + 局部空间邻域 MLP / Q-Former 压缩 + 动作层 FiLM 调制 + 视觉 KV-cache 复用」策略，系统消融视觉骨干（DINOv3 vs V-JEPA2.1）、4D 状态瓶颈、五阶段视觉分类监督与 Euler 步数，仅 <strong>52.6M 轻量参数</strong>即实现 Flexiv 真机 <strong>9/10（90%）</strong>高精度抓放，DINO-B 亦达 <strong>9/10</strong>，大幅降低训练与端侧部署成本。</li>
+        </ul>
+      </div>
+
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">真机对比 · 20% → 60%</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/01_priorvla_improved.jpg">
+              <source src="./videos/01_priorvla_improved.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">改进版 PriorVLA（448×448 + StQ / 连续状态）真机作业</div>
+            </div>
+            <p class="video-desc">展示加入连续 State Token 与高分辨率视觉表征后，真机在旋转与随机位姿下的抓取、槽位近距对齐与精细放入表现。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">轻量化 · 52.6M 参数</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/02_dino_film_real.jpg">
+              <source src="./videos/02_dino_film_real.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">DINOv3-FiLM Flow Policy 真机抓放演示</div>
+            </div>
+            <p class="video-desc">去 LLM 化轻量 Flow Matching 策略（视觉 KV-cache 复用 + 10 步 Euler 积分），仅 52.6M 轻量参数实现稳定抓取与高效真机推理（9/10）。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">推理平滑 · 线性 RTC</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/03_priorvla_async.jpg">
+              <source src="./videos/03_priorvla_async.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">云端异步推理与 RTC 轨迹平滑执行</div>
+            </div>
+            <p class="video-desc">采用线性衰减 Real-Time Chunking 与动作块连续衔接，消除推理等待停顿与块间跳变，保证端云链路流畅作业。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">DAgger 双 Buffer 纠偏</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/04_priorvla_remedy.jpg">
+              <source src="./videos/04_priorvla_remedy.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">基于 DAgger 双 Buffer 的放歪自修正演示</div>
+            </div>
+            <p class="video-desc">将专家示范与失败纠偏轨迹分池按比例采样，赋予末段微调更高权重，使模型具备放歪后的主动回调与二次入槽能力。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Module 2 -->
+    <section class="module" id="rlt">
+      <div class="module-head">
+        <h2 class="module-title"><span>02</span>基于 RLT 的 VLA 离线 / 在线强化学习真机后训练闭环</h2>
+        <span class="module-period">2026.08 – 2026.11</span>
+      </div>
+      <div class="summary-box">
+        <ul>
+          <li><strong>RLT 端-云异步真机后训练闭环：</strong>打通 Flexiv Rizon4s 真机接入 <strong>RLinf</strong>，针对跨集群 Ray 冲突与带宽约束，构建「端侧 RTX 4090 低延迟 Rollout + 服务器 H200 异步 Critic/Actor 训练 + 回合边界热切换」流水线；支持 Quest 3S VR（60 Hz ZMQ）、SpaceMouse 与外力接管及 Web 控制台调度，累计完成 <strong>214 回合 / 43,796 条</strong>在线闭环。</li>
+          <li><strong>RLT 特征压缩、TD3+BC 联合预热与加速治理：</strong>利用 SQ-AE 将输入特征由 <strong>24,576D 压缩至 2,048D</strong>，并将官方分离预热改进为尺度加权 <strong>TD3+BC 联合预热</strong>（固定验证集 TD 残差 MSE <strong>72.10 → 10.67</strong>，闭爪召回率 <strong>91.15% → 95.06%</strong>）；引入 <code>torch.compile(reduce-overhead)</code> CUDA Graph 消除单线程 dispatch 瓶颈，并将片段内动作二阶差分由 <strong>7.83 mm 降至 0.98 mm</strong>。</li>
+          <li><strong>全栈技术方案主导：</strong>主导设计「大规模仿真 SFT + 冻结基础 VLA 残差 RL（工具局部坐标系 SO(3) 残差合成）+ 真机闭环微调」技术方案。</li>
+        </ul>
+      </div>
+
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">RLT · VR 遥操作接管</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/05_rlt_vr_teleop.jpg">
+              <source src="./videos/05_rlt_vr_teleop.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">Quest 3S VR 遥操作与在线干预数据回流链路</div>
+            </div>
+            <p class="video-desc">60 Hz ZMQ 实时姿态订阅与 grip 锚点接管，支撑 RLT 关键阶段人工纠偏示范采集与回放池在线更新。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">真机闭环部署</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/06_field_demo.jpg">
+              <source src="./videos/06_field_demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">真机策略闭环部署与现场连续任务验证</div>
+            </div>
+            <p class="video-desc">配套位姿闸、行程与力包络安全保护以及回合边界权重热切换机制，保障端云训练与真机执行的稳定协同。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 补充视频模板：后续可将 RLT 真机在线强化学习视频放入 videos/ 后取消注释
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">RLT Stage 2 在线微调</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/your_poster.jpg">
+              <source src="./videos/your_rlt_video.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">RLT Stage 2 真机在线强化学习演示</div>
+            </div>
+            <p class="video-desc">补充视频描述。</p>
+          </div>
+        </article>
+        -->
+      </div>
+    </section>
+
+    <!-- Module 3 -->
+    <section class="module" id="real2sim2real">
+      <div class="module-head">
+        <h2 class="module-title"><span>03</span>Real2Sim2Real 高保真仿真平台与十万级 VLA 训练数据引擎</h2>
+        <span class="module-period">2026.09 – 2026.11</span>
+      </div>
+      <div class="summary-box">
+        <ul>
+          <li><strong>Real2Sim 物理-视觉双对齐与加速：</strong>基于 Newton 构建七轴机械臂可微运动学模型，反向传播联合校准基座、TCP 与关节零位，20 轨独立验证集位置/姿态 RMSE 由 <strong>5.02 mm / 0.647° 降至 0.232 mm / 0.038°</strong>；在 Isaac Sim 中接入原生 RTX 动态模糊与 DLSS5 神经渲染并优化环境光与加载流，四相机模糊生成提速 <strong>12.5×</strong>（4.59 s → 0.365 s），环境光提速 <strong>1.37×</strong>，训练步耗时降 <strong>2.78×</strong>（2.675 s → 0.964 s），离线短窗计算由 <strong>49.88 s 降至 5.99 s</strong>。</li>
+          <li><strong>Sim2Real 规模化数据生产驱动 VLA 训练：</strong>构建覆盖常规、漏抓与放歪恢复的自动化轨迹生成与严格 CAD 穿透/双向落座质检流水线，累计生产并交付 <strong>10 万条</strong>精细放置、<strong>3.5 万条</strong>新相机及 <strong>3 万条</strong>双向完整轨迹（总计超 <strong>2,400 万帧</strong>），直接用于大规模 <strong>VLA 策略训练与 Sim2Real 真机迁移迭代</strong>，支撑固定 100 场评测完整任务成功率提升至 <strong>69/100</strong>（视觉控制路线达 <strong>97/100</strong>）。</li>
+        </ul>
+      </div>
+
+      <div class="flow-diagram-box">
+        <div class="flow-diagram-caption">Real2Sim2Real 闭环数据与策略迁移链路</div>
+        <svg viewBox="0 0 960 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Real2Sim2Real 流程图">
+          <defs>
+            <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#18867A"/>
+            </marker>
+          </defs>
+          <rect x="4" y="12" width="164" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
+          <text x="86" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">1. Real2Sim 标定</text>
+          <text x="86" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">Newton 运动学 + 外参畸变</text>
+
+          <line x1="172" y1="46" x2="198" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow1)"/>
+
+          <rect x="202" y="12" width="168" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
+          <text x="286" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">2. 物理与神经渲染</text>
+          <text x="286" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">Isaac DLSS5 + RTX 动态模糊</text>
+
+          <line x1="374" y1="46" x2="400" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow1)"/>
+
+          <rect x="404" y="12" width="172" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
+          <text x="490" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">3. 十万级合成与质检</text>
+          <text x="490" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">16.5 万+ 轨迹 / CAD 穿透审核</text>
+
+          <line x1="580" y1="46" x2="606" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow1)"/>
+
+          <rect x="610" y="12" width="164" height="68" rx="9" fill="#18867A"/>
+          <text x="692" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4. 大规模 VLA 训练</text>
+          <text x="692" y="59" text-anchor="middle" font-size="11.5" fill="#DCF2EE">2,400 万+ 帧驱动策略学习</text>
+
+          <line x1="778" y1="46" x2="804" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow1)"/>
+
+          <rect x="808" y="12" width="148" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
+          <text x="882" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">5. Sim2Real 部署</text>
+          <text x="882" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">真机验证与域差异回流</text>
+        </svg>
+      </div>
+
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">Real2Sim · 四相机对齐</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/07_real2sim_isaac.jpg">
+              <source src="./videos/07_real2sim_isaac.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">Isaac Sim Real2Sim 四视角高保真渲染重建</div>
+            </div>
+            <p class="video-desc">基于 Newton 运动学校准与真实相机内外参畸变重渲染真机轨迹，配合 DLSS5 与 RTX 动态模糊构建高保真 VLA 训练数据域。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">CAD 穿透质检</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/08_collision_audit.jpg">
+              <source src="./videos/08_collision_audit.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">精细碰撞建模与全轨迹 CAD 穿透质量审核</div>
+            </div>
+            <p class="video-desc">对比原精细 CAD 与简化碰撞体在不同接触工况下的误拦截/穿透表现，确保输入 VLA 训练的十万级合成数据物理可迁移。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">百场评测 · 97/100</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/09_sim_visual_ctrl_97.jpg">
+              <source src="./videos/09_sim_visual_ctrl_97.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">双腕视觉控制路线仿真闭环（97/100）</div>
+            </div>
+            <p class="video-desc">展示固定 100 场评测中双腕协同观测、抓取与精密放入槽位的全流程，抓起率 99/100、整任务成功率 97/100。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Module 4 -->
+    <section class="module" id="rsi">
+      <div class="module-head">
+        <h2 class="module-title"><span>04</span>基于 RSI（递归自我改进）的 6D 视觉-几何技能闭环与自主进化系统</h2>
+        <span class="module-period">2026.11 – 2026.12</span>
+      </div>
+      <div class="summary-box">
+        <ul>
+          <li><strong>RSI（Recursive Self-Improvement）自主技能进化闭环：</strong>面向真机长程精密操作中长尾故障频发、人工调参成本高的问题，构建不依赖大模型权重重训、直接围绕<strong>技能代码与恢复状态机持续进化</strong>的机器人 RSI 闭环系统：以「高位广角 RGB-D（本地 RTX 4090 YOLO + SAM2 + FoundationPose 全局定位与槽位感知）+ 近距双腕原分辨率 CAD 特征多目 6D 配准 + 原生 RDK 伺服」作为可演化技能底座，当出现异常停机时自动采集设备状态快照、图像证据与异常堆栈，触发 <strong>AI Agent 自动归因、改写可复用控制/恢复代码、通过安全校验并从检查点自动续跑</strong>，让后续所有执行均从新版技能起点持续递归优化。</li>
+          <li><strong>自恢复子技能沉淀与跨场景长时验证：</strong>在多轮 RSI 自主演进中持续沉淀并固化曝光静止门禁（±40 ms）、20 N 力控保护与<strong>倾斜重抓（Tilted Recovery）</strong>调平恢复等高可靠子技能；真机随机位姿取放插拔连续稳定完成 <strong>998 次单向转移（499 放 + 499 取）</strong>，并将同一 RSI 技能演进范式快速迁移至透明孔板上下料场景，累计完成 <strong>64 轮</strong>实机循环。</li>
+        </ul>
+      </div>
+
+      <div class="flow-diagram-box">
+        <div class="flow-diagram-caption">机器人 RSI（递归自我改进）自主演进闭环</div>
+        <svg viewBox="0 0 960 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RSI 递归自我改进流程图">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#18867A"/>
+            </marker>
+          </defs>
+          <rect x="4" y="12" width="168" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
+          <text x="88" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">1. 技能底座执行</text>
+          <text x="88" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">6D 位姿 + 双腕 CAD 伺服</text>
+
+          <line x1="176" y1="46" x2="202" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="206" y="12" width="168" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
+          <text x="290" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">2. 监控与现场取证</text>
+          <text x="290" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">图像 / 力控状态 / 异常堆栈</text>
+
+          <line x1="378" y1="46" x2="404" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="408" y="12" width="176" height="68" rx="9" fill="#18867A"/>
+          <text x="496" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3. AI Agent 改写技能</text>
+          <text x="496" y="59" text-anchor="middle" font-size="11.5" fill="#DCF2EE">根因定位并修补恢复逻辑</text>
+
+          <line x1="588" y1="46" x2="614" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="618" y="12" width="164" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
+          <text x="700" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">4. 安全校验与续跑</text>
+          <text x="700" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">检查点恢复 · 倾斜重抓</text>
+
+          <line x1="786" y1="46" x2="812" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="816" y="12" width="140" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
+          <text x="886" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">5. 递归迭代沉淀</text>
+          <text x="886" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">998 次连续稳定转移</text>
+        </svg>
+      </div>
+
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">RSI 技能底座 · 6D 伺服</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/10_real_6d_servo.jpg">
+              <source src="./videos/10_real_6d_servo.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">RSI 可演化技能底座：6D 位姿与双腕 CAD 精密伺服</div>
+            </div>
+            <p class="video-desc">以高位 FoundationPose 全局感知 + 近距双腕多目 CAD 几何配准构建高确定性技能底座，支撑上层自主诊断与持续演进。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">RSI 递归进化 · 998 次转移</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/11_real_longrun_cycle.jpg">
+              <source src="./videos/11_real_longrun_cycle.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">RSI 自主进化闭环与 998 次连续循环真机实拍</div>
+            </div>
+            <p class="video-desc">经多轮监控取证、AI Agent 自主修补、倾斜重抓（Tilted Recovery）与检查点续跑迭代，真机连续完成 998 次单向转移。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Module 5 -->
+    <section class="module" id="academic">
+      <div class="module-head">
+        <h2 class="module-title"><span>05</span>教育背景与早期强化学习科研</h2>
+        <span class="module-period">2017.09 – 2026.02</span>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <h3>教育经历与学术荣誉</h3>
+          <p><strong>瑞典皇家理工学院（KTH）</strong> · 计算机科学与工程 理学硕士（2021.09 – 2025.03）</p>
+          <p><strong>华东理工大学</strong> · 电气工程及其自动化 工学学士（2017.09 – 2021.06）</p>
+          <p>核心课程：强化学习 5/5 · 机器学习 5/5 · 可扩展机器学习 5/5 · 云软件与系统 5/5；获 Aalto University 强化学习课程 <strong>Best Project Award（1/200）</strong> 与云软件与系统杰出成就奖。</p>
+        </div>
+        <div class="edu-card">
+          <h3>芬兰阿尔托大学 Robot Learning Group（2024.03 – 2026.02）</h3>
+          <p><strong>研究助理 &amp; 硕士毕业设计：</strong>基于条件 Diffusion 生成模型与 Context-Aware 离线 RL（TD3-BC）的 OOD 动力学参数泛化方法。</p>
+          <p>在芬兰国家超算中心 LUMI（Slurm）完成大规模并行训练并在 Boston Dynamics Spot 机器狗验证；统计检验显著优于基线（<strong>p &lt; 0.001</strong>），课题组后续延伸验证平均回报提升 <strong>128%</strong>、真实环境探索依赖降低 <strong>88%</strong>。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    刘博旭 · 具身智能算法项目主页 ｜ 联系邮箱：<a href="mailto:331964972@qq.com">331964972@qq.com</a> ｜ 手机：15232308566
+  </footer>
+
+  <!-- Video Lightbox Modal -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">视频演示</div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">&times;</button>
+      </div>
+      <video class="modal-video" id="modalVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      var toggle = document.getElementById("menuToggle");
+      var drawer = document.getElementById("mobileDrawer");
+      if (toggle && drawer) {
+        toggle.addEventListener("click", function () {
+          var isOpen = drawer.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        drawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            drawer.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Playback rate buttons
+      document.querySelectorAll(".video-card").forEach(function (card) {
+        var video = card.querySelector("video");
+        if (!video) return;
+        card.querySelectorAll(".speed-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var rate = parseFloat(btn.getAttribute("data-rate") || "1");
+            video.playbackRate = rate;
+            card.querySelectorAll(".speed-btn").forEach(function (b) {
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+          });
+        });
+
+        // Lightbox expand
+        var expandBtn = card.querySelector(".expand-btn");
+        if (expandBtn) {
+          expandBtn.addEventListener("click", function () {
+            var srcEl = video.querySelector("source");
+            var src = srcEl ? srcEl.getAttribute("src") : video.currentSrc;
+            var titleEl = card.querySelector(".video-title");
+            var title = titleEl ? titleEl.textContent : "视频演示";
+            openModal(src, title, video.playbackRate || 1);
+            video.pause();
+          });
+        }
+      });
+
+      var modal = document.getElementById("videoModal");
+      var modalVideo = document.getElementById("modalVideo");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalClose = document.getElementById("modalClose");
+
+      function openModal(src, title, rate) {
+        modalTitle.textContent = title;
+        modalVideo.src = src;
+        modalVideo.playbackRate = rate;
+        modal.classList.add("open");
+        modalVideo.play().catch(function () {});
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.load();
+      }
+
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
