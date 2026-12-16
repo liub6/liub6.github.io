@@ -65,7 +65,7 @@
     }
 
     .nav-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 12px 24px;
       display: flex;
@@ -179,7 +179,7 @@
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
@@ -273,7 +273,7 @@
     }
 
     .module {
-      margin-bottom: 48px;
+      margin-bottom: 52px;
       scroll-margin-top: 72px;
     }
 
@@ -388,6 +388,20 @@
       gap: 18px;
     }
 
+    .video-grid.grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .video-grid.grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .video-grid.grid-1 {
+      grid-template-columns: 1fr;
+    }
+
     .video-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -462,11 +476,73 @@
 
     .video-toolbar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      margin-top: auto;
       padding-top: 8px;
       border-top: 1px solid #EEF2F2;
       gap: 8px;
+    }
+
+    .video-grid.grid-3 .video-body {
+      padding: 13px 14px 14px;
+    }
+
+    .video-grid.grid-3 .video-title {
+      font-size: 14.2px;
+    }
+
+    .video-grid.grid-3 .video-desc {
+      font-size: 12.9px;
+    }
+
+    .video-grid.grid-3 .speed-btn,
+    .video-grid.grid-3 .expand-btn {
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+
+    /* Featured 1-video horizontal split card */
+    .video-card.featured-card {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      align-items: stretch;
+    }
+
+    .video-card.featured-card .video-wrap {
+      height: 100%;
+      min-height: 260px;
+    }
+
+    .video-card.featured-card .video-body {
+      padding: 22px 24px;
+      gap: 12px;
+    }
+
+    .video-card.featured-card .video-title {
+      font-size: 17px;
+    }
+
+    .video-card.featured-card .video-desc {
+      font-size: 14px;
+    }
+
+    .featured-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .featured-tag {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .speed-group {
@@ -605,11 +681,30 @@
       color: var(--muted);
     }
 
+    @media (max-width: 960px) {
+      .video-grid.grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .video-grid.grid-3 .video-body {
+        padding: 14px 16px 15px;
+      }
+      .video-grid.grid-3 .video-title {
+        font-size: 15px;
+      }
+      .video-grid.grid-3 .video-desc {
+        font-size: 13.3px;
+      }
+      .video-grid.grid-3 .speed-btn,
+      .video-grid.grid-3 .expand-btn {
+        padding: 2px 7px;
+        font-size: 11.5px;
+      }
+    }
+
     @media (max-width: 900px) {
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .video-grid,
       .edu-grid {
         grid-template-columns: 1fr;
       }
@@ -618,6 +713,32 @@
       }
       .menu-toggle {
         display: inline-flex;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .video-card.featured-card {
+        display: flex;
+        flex-direction: column;
+      }
+      .video-card.featured-card .video-wrap {
+        min-height: 0;
+      }
+      .video-card.featured-card .video-body {
+        padding: 14px 16px 15px;
+      }
+      .video-card.featured-card .video-title {
+        font-size: 15px;
+      }
+      .video-card.featured-card .video-desc {
+        font-size: 13.3px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .video-grid,
+      .video-grid.grid-2 {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -743,7 +864,7 @@
         </ul>
       </div>
 
-      <div class="video-grid">
+      <div class="video-grid grid-3">
         <article class="video-card">
           <div class="video-wrap">
             <span class="video-tag-badge">真机对比 · 50% → 70%</span>
@@ -770,40 +891,16 @@
 
         <article class="video-card">
           <div class="video-wrap">
-            <span class="video-tag-badge">自研 VA 模型 · 52.6M 参数</span>
-            <video controls preload="metadata" playsinline poster="./videos/posters/02_dino_film_real.jpg">
-              <source src="./videos/02_dino_film_real.mp4" type="video/mp4" />
+            <span class="video-tag-badge">自研 VA 模型 · 真机协同</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/02_va_model_demo.jpg">
+              <source src="./videos/02_va_model_demo.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
             <div class="video-title-row">
-              <div class="video-title">自研轻量化 VA 模型真机抓放演示</div>
+              <div class="video-title">自研轻量化 VA 模型双臂协同抓放演示</div>
             </div>
-            <p class="video-desc">去 LLM 化视觉-动作（VA）模型（视觉 KV-cache 复用 + 10 步积分），仅 52.6M 轻量参数实现稳定抓取与高效真机推理（9/10）。</p>
-            <div class="video-toolbar">
-              <div class="speed-group">
-                <span class="speed-label">倍速</span>
-                <button class="speed-btn active" type="button" data-rate="1">1×</button>
-                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
-                <button class="speed-btn" type="button" data-rate="2">2×</button>
-              </div>
-              <button class="expand-btn" type="button">放大播放</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="video-card">
-          <div class="video-wrap">
-            <span class="video-tag-badge">推理平滑 · 线性 RTC</span>
-            <video controls preload="metadata" playsinline poster="./videos/posters/03_priorvla_async.jpg">
-              <source src="./videos/03_priorvla_async.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="video-body">
-            <div class="video-title-row">
-              <div class="video-title">云端异步推理与 RTC 轨迹平滑执行</div>
-            </div>
-            <p class="video-desc">采用线性衰减 Real-Time Chunking 与动作块连续衔接，消除推理等待停顿与块间跳变，保证端云链路流畅作业。</p>
+            <p class="video-desc">去 LLM 化视觉-动作（VA）模型真机验证，支持视觉 KV-cache 复用与轻量化部署（52.6M / 90%），在双臂平台稳定完成试剂瓶抓取与试管协同操作。</p>
             <div class="video-toolbar">
               <div class="speed-group">
                 <span class="speed-label">倍速</span>
@@ -856,8 +953,8 @@
         </ul>
       </div>
 
-      <div class="video-grid">
-        <article class="video-card">
+      <div class="video-grid grid-1">
+        <article class="video-card featured-card">
           <div class="video-wrap">
             <span class="video-tag-badge">真机闭环部署</span>
             <video controls preload="metadata" playsinline poster="./videos/posters/06_field_demo.jpg">
@@ -868,7 +965,13 @@
             <div class="video-title-row">
               <div class="video-title">真机策略闭环部署与现场连续任务验证</div>
             </div>
-            <p class="video-desc">配套位姿闸、行程与力包络安全保护以及回合边界权重热切换机制，保障端云训练与真机执行的稳定协同。</p>
+            <p class="video-desc">配套位姿闸、行程与力包络安全保护以及回合边界权重热切换机制，实现端侧低延迟 Rollout 与云端异步训练的稳定协同。</p>
+            <div class="featured-tags">
+              <span class="featured-tag">端-云异步闭环</span>
+              <span class="featured-tag">214 回合 / 43,796 条</span>
+              <span class="featured-tag">CUDA Graph 推理加速</span>
+              <span class="featured-tag">抖动 7.83 → 0.98 mm</span>
+            </div>
             <div class="video-toolbar">
               <div class="speed-group">
                 <span class="speed-label">倍速</span>
@@ -880,23 +983,6 @@
             </div>
           </div>
         </article>
-
-        <!-- 补充视频模板：后续可将 RLT 真机在线强化学习视频放入 videos/ 后取消注释
-        <article class="video-card">
-          <div class="video-wrap">
-            <span class="video-tag-badge">RLT Stage 2 在线微调</span>
-            <video controls preload="metadata" playsinline poster="./videos/posters/your_poster.jpg">
-              <source src="./videos/your_rlt_video.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="video-body">
-            <div class="video-title-row">
-              <div class="video-title">RLT Stage 2 真机在线强化学习演示</div>
-            </div>
-            <p class="video-desc">补充视频描述。</p>
-          </div>
-        </article>
-        -->
       </div>
     </section>
 
@@ -951,7 +1037,7 @@
         </svg>
       </div>
 
-      <div class="video-grid">
+      <div class="video-grid grid-2">
         <article class="video-card">
           <div class="video-wrap">
             <span class="video-tag-badge">Real2Sim · 四相机对齐</span>
@@ -1053,7 +1139,7 @@
         </svg>
       </div>
 
-      <div class="video-grid">
+      <div class="video-grid grid-3">
         <article class="video-card">
           <div class="video-wrap">
             <span class="video-tag-badge">RSI 技能底座 · 6D 伺服</span>
