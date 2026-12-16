@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>刘博旭 · 具身智能算法项目主页</title>
-  <meta name="description" content="刘博旭 — 具身智能算法专家工作主页：VLA 策略架构与轻量化 Flow Policy、基于 RLT 的真机强化学习后训练闭环、Real2Sim2Real 数据引擎、基于 RSI 的 6D 视觉-几何技能自主进化系统。" />
+  <meta name="description" content="刘博旭 — 具身智能算法专家工作主页：VLA 策略架构与自研轻量化 VA 模型、基于 RLT 的真机强化学习后训练闭环、Real2Sim2Real 数据引擎、基于 RSI 的 6D 视觉-几何技能自主进化系统。" />
   <meta property="og:title" content="刘博旭 · 具身智能算法项目主页" />
-  <meta property="og:description" content="VLA / RLT 强化学习 / Real2Sim2Real / RSI 机器人递归自我改进全栈成果与真机演示视频展示" />
+  <meta property="og:description" content="VLA / 自研 VA 模型 / RLT 强化学习 / Real2Sim2Real / RSI 机器人递归自我改进全栈成果与真机演示视频展示" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318867A'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='bold' fill='%23fff'%3EL%3C/text%3E%3C/svg%3E" />
   <style>
@@ -667,7 +667,7 @@
       </div>
 
       <div class="nav-links">
-        <a href="#vla">VLA 与 Flow Policy</a>
+        <a href="#vla">VLA 与自研 VA 模型</a>
         <a href="#rlt">RLT 强化学习</a>
         <a href="#real2sim2real">Real2Sim2Real</a>
         <a href="#rsi">RSI 自主进化</a>
@@ -686,7 +686,7 @@
       </div>
     </div>
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#vla">01 · VLA 与 Flow Policy</a>
+      <a href="#vla">01 · VLA 与自研 VA 模型</a>
       <a href="#rlt">02 · RLT 强化学习闭环</a>
       <a href="#real2sim2real">03 · Real2Sim2Real 与 VLA 数据</a>
       <a href="#rsi">04 · RSI 递归自我改进</a>
@@ -700,7 +700,7 @@
       <h1>刘博旭</h1>
       <div class="hero-sub">目标方向：具身智能算法工程师 / RL &amp; VLA 算法工程师</div>
       <p class="hero-desc">
-        聚焦实验室自动化精密操作场景，主导并落地「VLA 策略架构与轻量化 Flow Policy 研发 — 基于 RLT 的 VLA 离线/在线真机后训练闭环 — Real2Sim2Real 高保真仿真与十万级 VLA 数据引擎 — 基于 RSI（递归自我改进）的 6D 视觉-几何技能自主进化系统」全栈技术方案与真机闭环。
+        聚焦实验室自动化精密操作场景，主导并落地「VLA 策略架构与自研轻量化 VA 模型研发 — 基于 RLT 的 VLA 离线/在线真机后训练闭环 — Real2Sim2Real 高保真仿真与十万级 VLA 数据引擎 — 基于 RSI（递归自我改进）的 6D 视觉-几何技能自主进化系统」全栈技术方案与真机闭环。
       </p>
       <div class="contact-row">
         <span class="chip">电话：15232308566</span>
@@ -715,7 +715,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-num">52.6M → 90%</div>
-          <div class="kpi-label">轻量化 DINOv3 Flow Policy 真机成功率（9/10）</div>
+          <div class="kpi-label">自研轻量化 VA 模型真机成功率（9/10，DINO-B 达 91/100）</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-num">0.232 mm</div>
@@ -733,13 +733,13 @@
     <!-- Module 1 -->
     <section class="module" id="vla">
       <div class="module-head">
-        <h2 class="module-title"><span>01</span>VLA 策略架构创新与轻量化 Flow Policy 研发</h2>
+        <h2 class="module-title"><span>01</span>VLA 策略架构创新与自研轻量化 VA 模型研发</h2>
         <span class="module-period">2026.08 – 2026.10</span>
       </div>
       <div class="summary-box">
         <ul>
           <li><strong>PriorVLA（Pi0.5 主干）精密操作增强：</strong>针对状态离散化导致精对齐精度不足，新增 <strong>State Query（StQ）+ 连续 State MLP</strong> 注入通路，并将 4 路视觉升至 <strong>448×448 等长表征</strong>（28×28 patch 保持 1,024 token）；在仅增 3.8% token 下使 ManiSkill Peg Insertion 成功率从 <strong>43.0% 提升至 51.4%</strong>（完整保留语言能力），结合 DAgger 双 buffer 纠偏采样、<strong>线性衰减 RTC + EMA 平滑</strong>与姿态锁定，使 Flexiv 真机随机位姿精细放入成功率从 <strong>50% 提升至 70%</strong>。</li>
-          <li><strong>自研轻量化 DINOv3-FiLM Flow Policy（去 LLM 化）：</strong>设计「DINOv3-S/B + 局部空间邻域 MLP / Q-Former 压缩 + 动作层 FiLM 调制 + 视觉 KV-cache 复用」策略与五阶段视觉分类监督，仅 <strong>52.6M 轻量参数</strong>即实现 Flexiv 真机 <strong>9/10（90%）</strong>高精度抓放，DINO-B 亦达 <strong>91/100</strong>，大幅降低训练与端侧部署成本。</li>
+          <li><strong>自研轻量化 VA 模型（去 LLM 化）：</strong>设计视觉-动作（VA）架构，采用「DINOv3-S/B + 局部空间邻域 MLP / Q-Former 压缩 + 动作层 FiLM 调制 + 视觉 KV-cache 复用」策略与五阶段视觉分类监督，仅 <strong>52.6M 轻量参数</strong>即实现 Flexiv 真机 <strong>9/10（90%）</strong>高精度抓放，DINO-B 亦达 <strong>91/100</strong>，大幅降低训练与端侧部署成本。</li>
         </ul>
       </div>
 
@@ -770,16 +770,16 @@
 
         <article class="video-card">
           <div class="video-wrap">
-            <span class="video-tag-badge">轻量化 · 52.6M 参数</span>
+            <span class="video-tag-badge">自研 VA 模型 · 52.6M 参数</span>
             <video controls preload="metadata" playsinline poster="./videos/posters/02_dino_film_real.jpg">
               <source src="./videos/02_dino_film_real.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
             <div class="video-title-row">
-              <div class="video-title">DINOv3-FiLM Flow Policy 真机抓放演示</div>
+              <div class="video-title">自研轻量化 VA 模型真机抓放演示</div>
             </div>
-            <p class="video-desc">去 LLM 化轻量 Flow Matching 策略（视觉 KV-cache 复用 + 10 步 Euler 积分），仅 52.6M 轻量参数实现稳定抓取与高效真机推理（9/10）。</p>
+            <p class="video-desc">去 LLM 化视觉-动作（VA）模型（视觉 KV-cache 复用 + 10 步积分），仅 52.6M 轻量参数实现稳定抓取与高效真机推理（9/10）。</p>
             <div class="video-toolbar">
               <div class="speed-group">
                 <span class="speed-label">倍速</span>
@@ -850,37 +850,13 @@
       </div>
       <div class="summary-box">
         <ul>
-          <li><strong>RLT 端-云异步真机后训练闭环：</strong>打通 Flexiv Rizon4s 真机接入 <strong>RLinf</strong>，针对跨集群 Ray 冲突与带宽约束，构建「端侧 RTX 4090 低延迟 Rollout + 服务器 H200 异步 Critic/Actor 训练 + 回合边界热切换」流水线；支持 Quest 3S VR（60 Hz ZMQ）、SpaceMouse 与外力接管及 Web 控制台调度，累计完成 <strong>214 回合 / 43,796 条</strong>在线闭环。</li>
+          <li><strong>RLT 端-云异步真机后训练闭环：</strong>打通 Flexiv Rizon4s 真机接入 <strong>RLinf</strong>，针对跨集群 Ray 冲突与带宽约束，构建「端侧 RTX 4090 低延迟 Rollout + 服务器 H200 异步 Critic/Actor 训练 + 回合边界热切换」流水线；支持 SpaceMouse 与外力接管及 Web 控制台调度，累计完成 <strong>214 回合 / 43,796 条</strong>在线闭环。</li>
           <li><strong>RLT 特征压缩、TD3+BC 联合预热与加速治理：</strong>利用 SQ-AE 将输入特征由 <strong>24,576D 压缩至 2,048D</strong>，并将官方分离预热改进为尺度加权 <strong>TD3+BC 联合预热</strong>；引入 CUDA Graph 加速推理，并将片段内动作二阶差分由 <strong>7.83 mm 降至 0.98 mm</strong>。</li>
           <li><strong>全栈技术方案主导：</strong>主导设计「大规模仿真 SFT + 冻结基础 VLA 残差 RL（工具局部坐标系 SO(3) 残差合成）+ 真机闭环微调」技术方案。</li>
         </ul>
       </div>
 
       <div class="video-grid">
-        <article class="video-card">
-          <div class="video-wrap">
-            <span class="video-tag-badge">RLT · VR 遥操作接管</span>
-            <video controls preload="metadata" playsinline poster="./videos/posters/05_rlt_vr_teleop.jpg">
-              <source src="./videos/05_rlt_vr_teleop.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="video-body">
-            <div class="video-title-row">
-              <div class="video-title">Quest 3S VR 遥操作与在线干预数据回流链路</div>
-            </div>
-            <p class="video-desc">60 Hz ZMQ 实时姿态订阅与 grip 锚点接管，支撑 RLT 关键阶段人工纠偏示范采集与回放池在线更新。</p>
-            <div class="video-toolbar">
-              <div class="speed-group">
-                <span class="speed-label">倍速</span>
-                <button class="speed-btn active" type="button" data-rate="1">1×</button>
-                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
-                <button class="speed-btn" type="button" data-rate="2">2×</button>
-              </div>
-              <button class="expand-btn" type="button">放大播放</button>
-            </div>
-          </div>
-        </article>
-
         <article class="video-card">
           <div class="video-wrap">
             <span class="video-tag-badge">真机闭环部署</span>
@@ -933,7 +909,7 @@
       <div class="summary-box">
         <ul>
           <li><strong>Real2Sim 物理-视觉双对齐与加速：</strong>基于 Newton 构建七轴机械臂可微运动学模型，反向传播联合校准基座、TCP 与关节零位，20 轨独立验证集位置/姿态 RMSE 由 <strong>5.02 mm / 0.647° 降至 0.232 mm / 0.038°</strong>；在 Isaac Sim 中接入原生 RTX 动态模糊与 DLSS5 神经渲染并优化环境光与加载流，四相机模糊生成提速 <strong>12.5×</strong>（4.59 s → 0.365 s），环境光提速 <strong>1.37×</strong>，训练步耗时降 <strong>2.78×</strong>（2.675 s → 0.964 s），离线短窗计算由 <strong>49.88 s 降至 5.99 s</strong>。</li>
-          <li><strong>Sim2Real 规模化数据生产驱动 VLA 训练：</strong>构建覆盖常规、漏抓与放歪恢复的自动化轨迹生成与严格 CAD 穿透/双向落座质检流水线，累计生产 <strong>10 万条</strong>精细放置与 <strong>6 万条</strong>双向完整轨迹（总计超 <strong>2,400 万帧</strong>），直接用于大规模 <strong>VLA 策略训练与 Sim2Real 真机迁移迭代</strong>，结合自研轻量化模型，固定 100 场评测完整任务成功率提升至 <strong>97/100</strong>。</li>
+          <li><strong>Sim2Real 规模化数据生产驱动 VLA 训练：</strong>构建覆盖常规、漏抓与放歪恢复的自动化轨迹生成与严格双向落座质检流水线，累计生产 <strong>10 万条</strong>精细放置与 <strong>6 万条</strong>双向完整轨迹（总计超 <strong>2,400 万帧</strong>），直接用于大规模 <strong>VLA 策略训练与 Sim2Real 真机迁移迭代</strong>，结合自研轻量化 VA 模型，固定 100 场评测完整任务成功率提升至 <strong>97/100</strong>。</li>
         </ul>
       </div>
 
@@ -959,7 +935,7 @@
 
           <rect x="404" y="12" width="172" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
           <text x="490" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">3. 十万级合成与质检</text>
-          <text x="490" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">16 万+ 轨迹 / CAD 穿透审核</text>
+          <text x="490" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">16 万+ 轨迹 / 双向落座质检</text>
 
           <line x1="580" y1="46" x2="606" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow1)"/>
 
@@ -988,30 +964,6 @@
               <div class="video-title">Isaac Sim Real2Sim 四视角高保真渲染重建</div>
             </div>
             <p class="video-desc">基于 Newton 运动学校准与真实相机内外参畸变重渲染真机轨迹，配合 DLSS5 与 RTX 动态模糊构建高保真 VLA 训练数据域。</p>
-            <div class="video-toolbar">
-              <div class="speed-group">
-                <span class="speed-label">倍速</span>
-                <button class="speed-btn active" type="button" data-rate="1">1×</button>
-                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
-                <button class="speed-btn" type="button" data-rate="2">2×</button>
-              </div>
-              <button class="expand-btn" type="button">放大播放</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="video-card">
-          <div class="video-wrap">
-            <span class="video-tag-badge">CAD 穿透质检</span>
-            <video controls preload="metadata" playsinline poster="./videos/posters/08_collision_audit.jpg">
-              <source src="./videos/08_collision_audit.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="video-body">
-            <div class="video-title-row">
-              <div class="video-title">精细碰撞建模与全轨迹 CAD 穿透质量审核</div>
-            </div>
-            <p class="video-desc">对比原精细 CAD 与简化碰撞体在不同接触工况下的误拦截/穿透表现，确保输入 VLA 训练的十万级合成数据物理可迁移。</p>
             <div class="video-toolbar">
               <div class="speed-group">
                 <span class="speed-label">倍速</span>
@@ -1138,6 +1090,30 @@
               <div class="video-title">RSI 自主进化闭环与 998 次连续循环真机实拍</div>
             </div>
             <p class="video-desc">经多轮监控取证、AI Agent 自主修补、倾斜重抓（Tilted Recovery）与检查点续跑迭代，真机连续完成 998 次单向转移。</p>
+            <div class="video-toolbar">
+              <div class="speed-group">
+                <span class="speed-label">倍速</span>
+                <button class="speed-btn active" type="button" data-rate="1">1×</button>
+                <button class="speed-btn" type="button" data-rate="1.5">1.5×</button>
+                <button class="speed-btn" type="button" data-rate="2">2×</button>
+              </div>
+              <button class="expand-btn" type="button">放大播放</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <span class="video-tag-badge">RSI 跨场景迁移 · 64 轮</span>
+            <video controls preload="metadata" playsinline poster="./videos/posters/12_rsi_demo.jpg">
+              <source src="./videos/12_rsi_demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-title-row">
+              <div class="video-title">RSI 跨场景迁移：透明孔板酶标仪真机上下料循环</div>
+            </div>
+            <p class="video-desc">先于 Isaac Sim 完成材质感知、抽屉按键与防干涉预验，再通过 RSI 闭环无缝迁移至真机，稳定完成透明孔板抓取、抽屉开启/收回与 64 轮连续上下料。</p>
             <div class="video-toolbar">
               <div class="speed-group">
                 <span class="speed-label">倍速</span>
