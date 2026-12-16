@@ -722,7 +722,7 @@
           <div class="kpi-label">Real2Sim2Real Newton 可微运动学标定位置 RMSE</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-num">16.5 万+</div>
+          <div class="kpi-num">16 万+</div>
           <div class="kpi-label">仿真合成轨迹生产并驱动 VLA 训练与 Sim2Real 迁移</div>
         </div>
       </div>
@@ -738,15 +738,15 @@
       </div>
       <div class="summary-box">
         <ul>
-          <li><strong>PriorVLA（Pi0.5 主干）精密操作增强：</strong>针对状态离散化导致精对齐精度不足的问题，新增 <strong>State Query（StQ）+ 连续 State MLP</strong> 注入通路，并将 4 路视觉升至 <strong>448×448 等长表征</strong>（28×28 patch 保持 1,024 token）；在仅增 3.8% token 下使 ManiSkill Peg Insertion 成功率从 <strong>43.0% 提升至 51.4%</strong>（完整保留语言能力），结合 DAgger 双 buffer 纠偏采样、<strong>线性衰减 RTC + EMA 平滑</strong>与姿态锁定，使 Flexiv 真机随机位姿精细放入成功率从 <strong>20% 提升至 60%</strong>。</li>
-          <li><strong>自研轻量化 DINOv3-FiLM Flow Policy（去 LLM 化）：</strong>设计「DINOv3-S/B + 局部空间邻域 MLP / Q-Former 压缩 + 动作层 FiLM 调制 + 视觉 KV-cache 复用」策略，系统消融视觉骨干（DINOv3 vs V-JEPA2.1）、4D 状态瓶颈、五阶段视觉分类监督与 Euler 步数，仅 <strong>52.6M 轻量参数</strong>即实现 Flexiv 真机 <strong>9/10（90%）</strong>高精度抓放，DINO-B 亦达 <strong>9/10</strong>，大幅降低训练与端侧部署成本。</li>
+          <li><strong>PriorVLA（Pi0.5 主干）精密操作增强：</strong>针对状态离散化导致精对齐精度不足，新增 <strong>State Query（StQ）+ 连续 State MLP</strong> 注入通路，并将 4 路视觉升至 <strong>448×448 等长表征</strong>（28×28 patch 保持 1,024 token）；在仅增 3.8% token 下使 ManiSkill Peg Insertion 成功率从 <strong>43.0% 提升至 51.4%</strong>（完整保留语言能力），结合 DAgger 双 buffer 纠偏采样、<strong>线性衰减 RTC + EMA 平滑</strong>与姿态锁定，使 Flexiv 真机随机位姿精细放入成功率从 <strong>50% 提升至 70%</strong>。</li>
+          <li><strong>自研轻量化 DINOv3-FiLM Flow Policy（去 LLM 化）：</strong>设计「DINOv3-S/B + 局部空间邻域 MLP / Q-Former 压缩 + 动作层 FiLM 调制 + 视觉 KV-cache 复用」策略与五阶段视觉分类监督，仅 <strong>52.6M 轻量参数</strong>即实现 Flexiv 真机 <strong>9/10（90%）</strong>高精度抓放，DINO-B 亦达 <strong>91/100</strong>，大幅降低训练与端侧部署成本。</li>
         </ul>
       </div>
 
       <div class="video-grid">
         <article class="video-card">
           <div class="video-wrap">
-            <span class="video-tag-badge">真机对比 · 20% → 60%</span>
+            <span class="video-tag-badge">真机对比 · 50% → 70%</span>
             <video controls preload="metadata" playsinline poster="./videos/posters/01_priorvla_improved.jpg">
               <source src="./videos/01_priorvla_improved.mp4" type="video/mp4" />
             </video>
@@ -851,7 +851,7 @@
       <div class="summary-box">
         <ul>
           <li><strong>RLT 端-云异步真机后训练闭环：</strong>打通 Flexiv Rizon4s 真机接入 <strong>RLinf</strong>，针对跨集群 Ray 冲突与带宽约束，构建「端侧 RTX 4090 低延迟 Rollout + 服务器 H200 异步 Critic/Actor 训练 + 回合边界热切换」流水线；支持 Quest 3S VR（60 Hz ZMQ）、SpaceMouse 与外力接管及 Web 控制台调度，累计完成 <strong>214 回合 / 43,796 条</strong>在线闭环。</li>
-          <li><strong>RLT 特征压缩、TD3+BC 联合预热与加速治理：</strong>利用 SQ-AE 将输入特征由 <strong>24,576D 压缩至 2,048D</strong>，并将官方分离预热改进为尺度加权 <strong>TD3+BC 联合预热</strong>（固定验证集 TD 残差 MSE <strong>72.10 → 10.67</strong>，闭爪召回率 <strong>91.15% → 95.06%</strong>）；引入 <code>torch.compile(reduce-overhead)</code> CUDA Graph 消除单线程 dispatch 瓶颈，并将片段内动作二阶差分由 <strong>7.83 mm 降至 0.98 mm</strong>。</li>
+          <li><strong>RLT 特征压缩、TD3+BC 联合预热与加速治理：</strong>利用 SQ-AE 将输入特征由 <strong>24,576D 压缩至 2,048D</strong>，并将官方分离预热改进为尺度加权 <strong>TD3+BC 联合预热</strong>；引入 CUDA Graph 加速推理，并将片段内动作二阶差分由 <strong>7.83 mm 降至 0.98 mm</strong>。</li>
           <li><strong>全栈技术方案主导：</strong>主导设计「大规模仿真 SFT + 冻结基础 VLA 残差 RL（工具局部坐标系 SO(3) 残差合成）+ 真机闭环微调」技术方案。</li>
         </ul>
       </div>
@@ -933,7 +933,7 @@
       <div class="summary-box">
         <ul>
           <li><strong>Real2Sim 物理-视觉双对齐与加速：</strong>基于 Newton 构建七轴机械臂可微运动学模型，反向传播联合校准基座、TCP 与关节零位，20 轨独立验证集位置/姿态 RMSE 由 <strong>5.02 mm / 0.647° 降至 0.232 mm / 0.038°</strong>；在 Isaac Sim 中接入原生 RTX 动态模糊与 DLSS5 神经渲染并优化环境光与加载流，四相机模糊生成提速 <strong>12.5×</strong>（4.59 s → 0.365 s），环境光提速 <strong>1.37×</strong>，训练步耗时降 <strong>2.78×</strong>（2.675 s → 0.964 s），离线短窗计算由 <strong>49.88 s 降至 5.99 s</strong>。</li>
-          <li><strong>Sim2Real 规模化数据生产驱动 VLA 训练：</strong>构建覆盖常规、漏抓与放歪恢复的自动化轨迹生成与严格 CAD 穿透/双向落座质检流水线，累计生产并交付 <strong>10 万条</strong>精细放置、<strong>3.5 万条</strong>新相机及 <strong>3 万条</strong>双向完整轨迹（总计超 <strong>2,400 万帧</strong>），直接用于大规模 <strong>VLA 策略训练与 Sim2Real 真机迁移迭代</strong>，支撑固定 100 场评测完整任务成功率提升至 <strong>69/100</strong>（视觉控制路线达 <strong>97/100</strong>）。</li>
+          <li><strong>Sim2Real 规模化数据生产驱动 VLA 训练：</strong>构建覆盖常规、漏抓与放歪恢复的自动化轨迹生成与严格 CAD 穿透/双向落座质检流水线，累计生产 <strong>10 万条</strong>精细放置与 <strong>6 万条</strong>双向完整轨迹（总计超 <strong>2,400 万帧</strong>），直接用于大规模 <strong>VLA 策略训练与 Sim2Real 真机迁移迭代</strong>，结合自研轻量化模型，固定 100 场评测完整任务成功率提升至 <strong>97/100</strong>。</li>
         </ul>
       </div>
 
@@ -959,7 +959,7 @@
 
           <rect x="404" y="12" width="172" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
           <text x="490" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">3. 十万级合成与质检</text>
-          <text x="490" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">16.5 万+ 轨迹 / CAD 穿透审核</text>
+          <text x="490" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">16 万+ 轨迹 / CAD 穿透审核</text>
 
           <line x1="580" y1="46" x2="606" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow1)"/>
 
@@ -1058,13 +1058,13 @@
       </div>
       <div class="summary-box">
         <ul>
-          <li><strong>RSI（Recursive Self-Improvement）自主技能进化闭环：</strong>面向真机长程精密操作中长尾故障频发、人工调参成本高的问题，构建不依赖大模型权重重训、直接围绕<strong>技能代码与恢复状态机持续进化</strong>的机器人 RSI 闭环系统：以「高位广角 RGB-D（本地 RTX 4090 YOLO + SAM2 + FoundationPose 全局定位与槽位感知）+ 近距双腕原分辨率 CAD 特征多目 6D 配准 + 原生 RDK 伺服」作为可演化技能底座，当出现异常停机时自动采集设备状态快照、图像证据与异常堆栈，触发 <strong>AI Agent 自动归因、改写可复用控制/恢复代码、通过安全校验并从检查点自动续跑</strong>，让后续所有执行均从新版技能起点持续递归优化。</li>
-          <li><strong>自恢复子技能沉淀与跨场景长时验证：</strong>在多轮 RSI 自主演进中持续沉淀并固化曝光静止门禁（±40 ms）、20 N 力控保护与<strong>倾斜重抓（Tilted Recovery）</strong>调平恢复等高可靠子技能；真机随机位姿取放插拔连续稳定完成 <strong>998 次单向转移（499 放 + 499 取）</strong>，并将同一 RSI 技能演进范式快速迁移至透明孔板上下料场景，累计完成 <strong>64 轮</strong>实机循环。</li>
+          <li><strong>仿真-真机联动 RSI 递归自我改进闭环：</strong>面向真机长程精密操作中长尾故障频发与高试错成本问题，构建基于 <strong>RSI（Recursive Self-Improvement）</strong> 的技能自主进化框架：以「高位广角 RGB-D（本地 RTX 4090 YOLO + SAM2 + FoundationPose）+ 近距双腕 CAD 特征多目 6D 配准 + 原生 RDK 伺服」为可演化技能底座，先在<strong>高保真仿真与离线回放</strong>中完成感知配准、路径净空与恢复逻辑的低成本安全预验；真机异常停机时自动采集状态、图像与堆栈，触发 <strong>AI Agent 自动归因、改写可复用控制/恢复代码，经仿真/离线回归与安全校验后从检查点续跑</strong>，持续递归迭代。</li>
+          <li><strong>自恢复子技能沉淀与仿真驱动跨场景迁移：</strong>在 RSI 演进中固化曝光静止门禁（±40 ms）、20 N 力控保护与<strong>倾斜重抓（Tilted Recovery）</strong>调平恢复等子技能，真机随机位姿取放插拔连续完成 <strong>998 次单向转移（499 放 + 499 取）</strong>；迁移至透明孔板上下料新场景时，先在 <strong>Isaac Sim</strong> 仿真建模并跑通抽屉按键、材质感知与防干涉验证，再无缝落至真机完成 <strong>64 轮</strong>实机循环。</li>
         </ul>
       </div>
 
       <div class="flow-diagram-box">
-        <div class="flow-diagram-caption">机器人 RSI（递归自我改进）自主演进闭环</div>
+        <div class="flow-diagram-caption">仿真-真机联动 RSI（递归自我改进）自主演进闭环</div>
         <svg viewBox="0 0 960 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RSI 递归自我改进流程图">
           <defs>
             <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -1072,8 +1072,8 @@
             </marker>
           </defs>
           <rect x="4" y="12" width="168" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
-          <text x="88" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">1. 技能底座执行</text>
-          <text x="88" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">6D 位姿 + 双腕 CAD 伺服</text>
+          <text x="88" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">1. 仿真预验与真机执行</text>
+          <text x="88" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">Isaac 仿真 + 6D CAD 伺服</text>
 
           <line x1="176" y1="46" x2="202" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow2)"/>
 
@@ -1090,8 +1090,8 @@
           <line x1="588" y1="46" x2="614" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow2)"/>
 
           <rect x="618" y="12" width="164" height="68" rx="9" fill="#EEF7F5" stroke="#18867A" stroke-width="1.5"/>
-          <text x="700" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">4. 安全校验与续跑</text>
-          <text x="700" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">检查点恢复 · 倾斜重抓</text>
+          <text x="700" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#11685E">4. 仿真回归与安全续跑</text>
+          <text x="700" y="59" text-anchor="middle" font-size="11.5" fill="#4A5562">离线回归 · 倾斜重抓</text>
 
           <line x1="786" y1="46" x2="812" y2="46" stroke="#18867A" stroke-width="2" marker-end="url(#arrow2)"/>
 
@@ -1160,15 +1160,14 @@
       </div>
       <div class="edu-grid">
         <div class="edu-card">
-          <h3>教育经历与学术荣誉</h3>
-          <p><strong>瑞典皇家理工学院（KTH）</strong> · 计算机科学与工程 理学硕士（2021.09 – 2025.03）</p>
+          <h3>教育经历</h3>
+          <p><strong>瑞典皇家理工学院（KTH Royal Institute of Technology）</strong> · 计算机科学与工程 理学硕士（2021.09 – 2025.03）</p>
           <p><strong>华东理工大学</strong> · 电气工程及其自动化 工学学士（2017.09 – 2021.06）</p>
-          <p>核心课程：强化学习 5/5 · 机器学习 5/5 · 可扩展机器学习 5/5 · 云软件与系统 5/5；获 Aalto University 强化学习课程 <strong>Best Project Award（1/200）</strong> 与云软件与系统杰出成就奖。</p>
         </div>
         <div class="edu-card">
           <h3>芬兰阿尔托大学 Robot Learning Group（2024.03 – 2026.02）</h3>
           <p><strong>研究助理 &amp; 硕士毕业设计：</strong>基于条件 Diffusion 生成模型与 Context-Aware 离线 RL（TD3-BC）的 OOD 动力学参数泛化方法。</p>
-          <p>在芬兰国家超算中心 LUMI（Slurm）完成大规模并行训练并在 Boston Dynamics Spot 机器狗验证；统计检验显著优于基线（<strong>p &lt; 0.001</strong>），课题组后续延伸验证平均回报提升 <strong>128%</strong>、真实环境探索依赖降低 <strong>88%</strong>。</p>
+          <p>在芬兰国家超算中心 LUMI（Slurm）完成大规模并行训练并在 Boston Dynamics Spot 机器狗验证；后续延伸研究验证平均回报提升 <strong>128%</strong>、真实环境探索依赖降低 <strong>88%</strong>。</p>
         </div>
       </div>
     </section>
